@@ -1,1 +1,10 @@
+# 自分用メモ
 memo.txt
+
+# エディタ・OS が作るファイル
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ログ
+*.log
