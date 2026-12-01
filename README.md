@@ -1,36 +1,90 @@
-# git_01 コミット履歴
+# 自己紹介ミニサイト
 
-## git log --oneline
+Git でバージョン管理しながら作った、自己紹介のミニサイトです。
 
-```
-aca6d4d README.md に課題の記録をまとめる
-637659f 自己紹介に出身の項目を追加
-9eb7011 memo.txt を .gitignore で除外
-b52e409 index.html に style.css を読み込む
-77a8f77 style.css を作成
-4ec6230 自己紹介ページ index.html を作成
-a2d8eda コメント
-```
+- `index.html` … 自己紹介ページ
+- `style.css` … 見た目（見出しの色など）
 
-## git show 637659f
+## 作業の流れ
 
-```diff
-commit 637659f3cfff1ef826aacfd66e43b203d716c571
-Author: yamamototaiga_ncc <kss-25070301@nsgcl.jp>
-Date:   Tue Nov 17 14:57:11 2026 +0900
+1. ミニサイトの土台（`index.html` / `style.css`）を作ってコミット
+2. `feature/dream` ブランチで「将来の夢」を追加 → **fast-forward** でマージ
+3. `feature/style` ブランチで見出しの色を変更 → `--no-ff` で**合流コミット**を作ってマージ
+4. `feature/message` ブランチと `main` で「ひとこと」の同じ行を別々に変更 → **コンフリクト**を解消してマージ
+5. `.gitignore` で `memo.txt` などを除外
+6. この README を書く
+7. `v1.0` タグを付けて GitHub に push
 
-    自己紹介に出身の項目を追加
+## 使ったコマンド
 
-diff --git a/index.html b/index.html
-index cfa48c5..d148933 100644
---- a/index.html
-+++ b/index.html
-@@ -16,5 +16,7 @@
-   </ul>
-   <h2>ひとこと</h2>
-   <p>Git を勉強中です。よろしくお願いします！</p>
-+  <h2>出身</h2>
-+  <p>（出身地をここに書く）</p>
- </body>
- </html>
-```
+### 基本
+
+| コマンド | 意味 |
+|---|---|
+| `git init` | リポジトリを作る |
+| `git status` | 今の状態（変更・ステージ済みなど）を確認する |
+| `git add ファイル名` | 変更をステージする（コミットの準備） |
+| `git commit -m "メッセージ"` | ステージした変更を記録する |
+| `git log --oneline` | 履歴を 1 行ずつ表示する |
+| `git log --oneline --graph --all` | ブランチの枝分かれと合流を線で表示する |
+| `git show コミットID` | そのコミットの内容（差分）を表示する |
+| `git diff` | まだステージしていない変更を表示する |
+| `git restore --staged ファイル名` | ステージを取り消す（ファイルの中身はそのまま） |
+
+### ブランチとマージ
+
+| コマンド | 意味 |
+|---|---|
+| `git branch` | ブランチ一覧（`*` が今いる場所） |
+| `git switch -c feature/名前` | ブランチを作って移動する |
+| `git switch main` | `main` に戻る |
+| `git merge feature/名前` | 今いるブランチに指定したブランチを取り込む（できれば fast-forward） |
+| `git merge --no-ff feature/名前` | fast-forward できる時でも合流コミットを作る |
+| `git merge --abort` | コンフリクト中にマージをやめて元に戻す |
+
+### タグとリモート
+
+| コマンド | 意味 |
+|---|---|
+| `git tag -a v1.0 -m "最初の完成版"` | コメント付きのタグを付ける |
+| `git tag` | タグの一覧 |
+| `git show v1.0` | タグの内容を確認する |
+| `git remote add origin URL` | GitHub のリポジトリを登録する |
+| `git push -u origin main` | `main` を GitHub に送る |
+| `git push origin v1.0` | タグを GitHub に送る |
+
+## 学んだこと
+
+### コミット
+- こまめにコミットしておくと、どこで何を変えたかを `git log` や `git show` で後から確認できる。
+- `git add` で「コミットに入れるもの」を選べるので、関係ない変更を混ぜずに済む。
+
+### ブランチ
+- `main` を壊さずに、機能ごとに `feature/〇〇` のブランチで作業できる。
+- 作業が終わったら `main` に戻ってマージする。
+
+### fast-forward と合流コミット
+- **fast-forward**: `main` が先に進んでいなければ、`main` の位置をブランチの先まで進めるだけ。新しいコミットはできず、履歴は一直線になる。
+- **合流コミット（`--no-ff`）**: 必ずマージコミットを作るので、「ここでブランチを取り込んだ」ことが `git log --graph` で分かる。
+
+### コンフリクト
+- 2 つのブランチで**同じ行を別々に変更する**と、Git はどちらを残すか決められずコンフリクトになる。
+- ファイルの中に次のような印が入る。
+
+  ```
+  <<<<<<< HEAD
+    <p>サッカーが大好きです！</p>
+  =======
+    <p>Git を頑張ります！</p>
+  >>>>>>> feature/message
+  ```
+
+- 残したい内容に書き直して、`<<<<<<<` `=======` `>>>>>>>` の行を消す。今回は両方を合わせて「サッカーが大好きです！Git も頑張ります！」にした。
+- 直したら `git add` でステージ → `git commit` でマージコミットを作ると、マージが完了する。
+
+### .gitignore
+- `memo.txt` のような自分用のファイルを書いておくと、Git の管理から外せる（`git status` にも出なくなる）。
+
+### タグ
+- `v1.0` のようなタグを付けると、長いコミット ID の代わりに分かりやすい名前で完成版を呼べる。
+- タグは `git push` だけでは送られないので、`git push origin v1.0` で別に送る必要がある。
