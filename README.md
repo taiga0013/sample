@@ -11,7 +11,7 @@ Git でバージョン管理しながら作った、自己紹介のミニサイ�
 2. `feature/dream` ブランチで「将来の夢」を追加 → **fast-forward** でマージ
 3. `feature/style` ブランチで見出しの色を変更 → `--no-ff` で**合流コミット**を作ってマージ
 4. `feature/message` ブランチと `main` で「ひとこと」の同じ行を別々に変更 → **コンフリクト**を解消してマージ
-5. `.gitignore` で `memo.txt` などを除外
+5. `.gitignore` で `memo.txt` や `myfile.md` などを除外
 6. この README を書く
 7. `v1.0` タグを付けて GitHub に push
 
@@ -83,7 +83,7 @@ Git でバージョン管理しながら作った、自己紹介のミニサイ�
 - 直したら `git add` でステージ → `git commit` でマージコミットを作ると、マージが完了する。
 
 ### .gitignore
-- `memo.txt` のような自分用のファイルを書いておくと、Git の管理から外せる（`git status` にも出なくなる）。
+- `memo.txt` や `myfile.md` のような自分用のファイルを書いておくと、Git の管理から外せる（`git status` にも出なくなる）。
 
 ### タグ
 - `v1.0` のようなタグを付けると、長いコミット ID の代わりに分かりやすい名前で完成版を呼べる。
